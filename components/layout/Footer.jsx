@@ -268,216 +268,218 @@ export default function Footer() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <footer
-        style={{ contain: 'layout paint' }}
-        className="relative bg-navy-900 text-steel-300 mt-10 overflow-hidden"
-      >
-        {/* Ambient warm glow accent */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              'radial-gradient(ellipse 55% 70% at 88% 12%, rgba(242,107,33,0.12), transparent 70%)',
-          }}
-        />
+      <>
+        <footer
+          style={{ contain: 'layout paint' }}
+          className="relative bg-navy-900 text-steel-300 mt-10 overflow-hidden"
+        >
+          {/* Ambient warm glow accent */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 55% 70% at 88% 12%, rgba(242,107,33,0.12), transparent 70%)',
+            }}
+          />
 
-        {/* Orange top rule */}
-        <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-accent to-transparent" />
+          {/* Orange top rule */}
+          <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-accent to-transparent" />
 
-        {/* ── INDUSTRIES TRUST STRIP ──────────────── */}
-        {/* <div className="relative border-b border-white/10">
-          <Container>
-            <div className="py-4 md:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-center gap-2 sm:gap-4 text-center sm:text-left">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent shrink-0">
-                Serving
-              </span>
-              <p className="text-xs sm:text-[13px] text-steel-300/85 leading-relaxed">
-                {industries.map((industry, i) => (
-                  <span key={industry}>
-                    {industry}
-                    {i < industries.length - 1 && (
-                      <span className="mx-2 text-accent/60" aria-hidden="true">·</span>
-                    )}
-                  </span>
-                ))}
-              </p>
-            </div>
-          </Container>
-        </div> */}
-
-        {/* ── MAIN FOOTER ──────────────────────────── */}
-        <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 py-10 md:py-12"
-          >
-            {/* Brand block */}
-            <div className="sm:col-span-2 lg:col-span-4">
-              <Link
-                href="/"
-                className="inline-flex items-center shrink-0 group"
-                aria-label="MCS Fasteners — Home"
-              >
-                <img
-                  src="/logo.jpeg"
-                  alt="MCS Fasteners — Since 1993"
-                  width={240}
-                  height={65}
-                  className="h-12 sm:h-14 lg:h-16 w-auto max-w-none object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                  loading="eager"
-                  fetchPriority="high"
-                />
-              </Link>
-
-              <p className="mt-3.5 text-xs sm:text-[13px] leading-relaxed text-steel-300/80 max-w-xs">
-                Precision fasteners manufactured in India for over three decades
-                with in-house QC and dual-plant capacity.
-              </p>
-
-              {/* Trust chips */}
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-steel-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  33+ Years
+          {/* ── INDUSTRIES TRUST STRIP ──────────────── */}
+          {/* <div className="relative border-b border-white/10">
+            <Container>
+              <div className="py-4 md:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-center gap-2 sm:gap-4 text-center sm:text-left">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-accent shrink-0">
+                  Serving
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-steel-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  2 Plants
-                </span>
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-steel-300">
-                  <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                  OEM Grade
-                </span>
+                <p className="text-xs sm:text-[13px] text-steel-300/85 leading-relaxed">
+                  {industries.map((industry, i) => (
+                    <span key={industry}>
+                      {industry}
+                      {i < industries.length - 1 && (
+                        <span className="mx-2 text-accent/60" aria-hidden="true">·</span>
+                      )}
+                    </span>
+                  ))}
+                </p>
               </div>
+            </Container>
+          </div> */}
 
-              {/* Socials */}
-              {siteConfig.socials.length > 0 && (
-                <div className="mt-4 flex items-center gap-2">
-                  {siteConfig.socials.map((s) => {
-                    const Icon = socialIcons[s.platform] || LinkedInIcon;
-                    return (
-                      <motion.a
-                        key={s.platform}
-                        href={s.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={s.label || s.platform}
-                        whileHover={{ y: -2, scale: 1.06 }}
-                        whileTap={{ scale: 0.95 }}
-                        className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-steel-300 hover:text-accent hover:border-accent transition-colors duration-200"
-                      >
-                        <Icon className="w-3.5 h-3.5" />
-                      </motion.a>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Mobile Collapsible Accordions (+ / - for Products, Company, Contact) */}
-            <div className="sm:hidden rounded-2xl bg-white/[0.03] border border-white/10 px-4">
-              <MobileAccordionSection
-                title="Products"
-                isOpen={openSections.products}
-                onToggle={() => toggleSection('products')}
-              >
-                {renderProductsContent()}
-              </MobileAccordionSection>
-
-              <MobileAccordionSection
-                title="Company"
-                isOpen={openSections.company}
-                onToggle={() => toggleSection('company')}
-              >
-                {renderCompanyContent()}
-              </MobileAccordionSection>
-
-              <MobileAccordionSection
-                title="Contact"
-                isOpen={openSections.contact}
-                onToggle={() => toggleSection('contact')}
-              >
-                {renderContactContent()}
-              </MobileAccordionSection>
-            </div>
-
-            {/* Desktop Columns (sm and up) */}
-            {/* Products */}
-            <div className="hidden sm:block lg:col-span-3">
-              <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-3">
-                Products
-              </h3>
-              {renderProductsContent()}
-            </div>
-
-            {/* Company */}
-            <div className="hidden sm:block lg:col-span-2">
-              <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-3">
-                Company
-              </h3>
-              {renderCompanyContent()}
-            </div>
-
-            {/* Contact */}
-            <div className="hidden sm:block sm:col-span-2 lg:col-span-3">
-              <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-3">
-                Contact
-              </h3>
-              {renderContactContent()}
-            </div>
-          </motion.div>
-        </Container>
-
-        {/* ── BOTTOM BAR ────────────────────────────── */}
-        <div className="relative border-t border-white/10">
+          {/* ── MAIN FOOTER ──────────────────────────── */}
           <Container>
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 py-4 text-xs text-steel-300/70">
-              <p>
-                © {year} {siteConfig.legalName}. All rights reserved.
-              </p>
-              <div className="flex items-center gap-5">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 py-10 md:py-12"
+            >
+              {/* Brand block */}
+              <div className="sm:col-span-2 lg:col-span-4">
                 <Link
-                  href="/privacy-policy"
-                  className="hover:text-white transition-colors"
+                  href="/"
+                  className="inline-flex items-center shrink-0 group"
+                  aria-label="MCS Fasteners — Home"
                 >
-                  Privacy Policy
+                  <img
+                    src="/logo.jpeg"
+                    alt="MCS Fasteners — Since 1993"
+                    width={240}
+                    height={65}
+                    className="h-12 sm:h-14 lg:h-16 w-auto max-w-none object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                    loading="eager"
+                    fetchPriority="high"
+                  />
                 </Link>
-                <button
-                  type="button"
-                  onClick={scrollToTop}
-                  className="group inline-flex items-center gap-1 hover:text-accent transition-colors cursor-pointer"
-                  aria-label="Back to top"
-                >
-                  Back to top
-                  <ArrowUpIcon className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5" />
-                </button>
-              </div>
-            </div>
-          </Container>
-        </div>
 
-        {/* ── FLOATING ACTION BUTTONS ──────────────────── */}
+                <p className="mt-3.5 text-xs sm:text-[13px] leading-relaxed text-steel-300/80 max-w-xs">
+                  Precision fasteners manufactured in India for over three decades
+                  with in-house QC and dual-plant capacity.
+                </p>
+
+                {/* Trust chips */}
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-steel-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                    33+ Years
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-steel-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                    2 Plants
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono uppercase tracking-wider text-steel-300">
+                    <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                    OEM Grade
+                  </span>
+                </div>
+
+                {/* Socials */}
+                {siteConfig.socials.length > 0 && (
+                  <div className="mt-4 flex items-center gap-2">
+                    {siteConfig.socials.map((s) => {
+                      const Icon = socialIcons[s.platform] || LinkedInIcon;
+                      return (
+                        <motion.a
+                          key={s.platform}
+                          href={s.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={s.label || s.platform}
+                          whileHover={{ y: -2, scale: 1.06 }}
+                          whileTap={{ scale: 0.95 }}
+                          className="w-8 h-8 rounded-full bg-white/[0.04] border border-white/10 flex items-center justify-center text-steel-300 hover:text-accent hover:border-accent transition-colors duration-200"
+                        >
+                          <Icon className="w-3.5 h-3.5" />
+                        </motion.a>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Mobile Collapsible Accordions (+ / - for Products, Company, Contact) */}
+              <div className="sm:hidden rounded-2xl bg-white/[0.03] border border-white/10 px-4">
+                <MobileAccordionSection
+                  title="Products"
+                  isOpen={openSections.products}
+                  onToggle={() => toggleSection('products')}
+                >
+                  {renderProductsContent()}
+                </MobileAccordionSection>
+
+                <MobileAccordionSection
+                  title="Company"
+                  isOpen={openSections.company}
+                  onToggle={() => toggleSection('company')}
+                >
+                  {renderCompanyContent()}
+                </MobileAccordionSection>
+
+                <MobileAccordionSection
+                  title="Contact"
+                  isOpen={openSections.contact}
+                  onToggle={() => toggleSection('contact')}
+                >
+                  {renderContactContent()}
+                </MobileAccordionSection>
+              </div>
+
+              {/* Desktop Columns (sm and up) */}
+              {/* Products */}
+              <div className="hidden sm:block lg:col-span-3">
+                <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-3">
+                  Products
+                </h3>
+                {renderProductsContent()}
+              </div>
+
+              {/* Company */}
+              <div className="hidden sm:block lg:col-span-2">
+                <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-3">
+                  Company
+                </h3>
+                {renderCompanyContent()}
+              </div>
+
+              {/* Contact */}
+              <div className="hidden sm:block sm:col-span-2 lg:col-span-3">
+                <h3 className="font-heading text-xs font-semibold uppercase tracking-[0.16em] text-white mb-3">
+                  Contact
+                </h3>
+                {renderContactContent()}
+              </div>
+            </motion.div>
+          </Container>
+
+          {/* ── BOTTOM BAR ────────────────────────────── */}
+          <div className="relative border-t border-white/10">
+            <Container>
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 py-4 text-xs text-steel-300/70">
+                <p>
+                  © {year} {siteConfig.legalName}. All rights reserved.
+                </p>
+                <div className="flex items-center gap-5">
+                  <Link
+                    href="/privacy-policy"
+                    className="hover:text-white transition-colors"
+                  >
+                    Privacy Policy
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={scrollToTop}
+                    className="group inline-flex items-center gap-1 hover:text-accent transition-colors cursor-pointer"
+                    aria-label="Back to top"
+                  >
+                    Back to top
+                    <ArrowUpIcon className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5" />
+                  </button>
+                </div>
+              </div>
+            </Container>
+          </div>
+        </footer>
+
+        {/* ── FIXED BOTTOM-RIGHT CALL & WHATSAPP BUTTONS ─── */}
         <div
           aria-label="Quick contact actions"
-          className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3"
+          className="fixed bottom-5 right-5 z-[8500] flex flex-col items-end gap-3"
           style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
         >
-          {/* Call — solid brand orange, 52px */}
+          {/* Call — solid navy/orange circular button matching screenshot placement */}
           <motion.a
             href={`tel:${siteConfig.contact.phone}`}
             aria-label="Call MCS Fasteners"
             whileHover={{ scale: 1.07, y: -2 }}
             whileTap={{ scale: 0.95 }}
-            className="group relative flex items-center justify-center w-[52px] h-[52px] rounded-full bg-accent text-white shadow-lg shadow-accent/40 hover:bg-accent-hover hover:shadow-xl hover:shadow-accent/50 transition-colors duration-200 will-change-transform"
+            className="group relative flex items-center justify-center w-[52px] h-[52px] rounded-full bg-navy-900 border border-white/15 text-white shadow-lg shadow-navy-950/40 hover:bg-accent hover:border-accent hover:shadow-xl hover:shadow-accent/40 transition-colors duration-200 will-change-transform"
           >
             <PhoneIcon className="w-5 h-5" />
             <span
               role="tooltip"
-              className="hidden md:block absolute right-full mr-3 px-2.5 py-1 bg-accent text-white text-[11px] font-medium rounded shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-200"
+              className="hidden md:block absolute right-full mr-3 px-2.5 py-1 bg-navy-900 text-white text-[11px] font-medium rounded shadow-lg whitespace-nowrap opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity duration-200"
             >
               Call us
             </span>
@@ -507,7 +509,7 @@ export default function Footer() {
             </span>
           </motion.a>
         </div>
-      </footer>
+      </>
     </MotionConfig>
   );
 }
