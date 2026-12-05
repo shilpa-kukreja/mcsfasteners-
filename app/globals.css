@@ -1,26 +1,159 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ─────────────────────────────────────────────
+   MCS FASTENERS — DESIGN TOKENS (Tailwind v4)
+   All customisation lives here. No config file.
+   ───────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-navy-900: #0B1F33;
+  --color-navy-700: #12314F;
+  --color-steel-50:  #F4F6F8;
+  --color-steel-300: #CBD5E1;
+  --color-steel-500: #4B5563;
+  --color-steel-600: #334155;
+  --color-accent:     #F26B21;
+  --color-accent-hover: #D9550F;
+  --color-success: #15803D;
+  --color-error:   #B91C1C;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Fonts (variables come from lib/fonts.js via next/font) */
+  --font-heading: var(--font-archivo), system-ui, sans-serif;
+  --font-body:    var(--font-inter), system-ui, sans-serif;
+  --font-mono:    var(--font-jetbrains), ui-monospace, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Radius */
+  --radius-btn:  4px;
+  --radius-card: 8px;
+
+  /* Container */
+  --container-max: 1280px;
+
+    /* Marquee animations */
+  --animate-marquee-left: marqueeLeft 40s linear infinite;
+  --animate-marquee-right: marqueeRight 45s linear infinite;
+
+  @keyframes marqueeLeft {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  @keyframes marqueeRight {
+    from { transform: translateX(-50%); }
+    to   { transform: translateX(0); }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ─────────────────────────────────────────────
+   BASE STYLES
+   ───────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    @apply font-body text-steel-500 bg-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-steel-600;
+  }
+
+  ::selection {
+    @apply bg-accent text-navy-900;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   UTILITIES
+   ───────────────────────────────────────────── */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+/* ─────────────────────────────────────────────
+   ANIMATIONS
+   ───────────────────────────────────────────── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes drawLine {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+
+
+
+
+
+/* ─────────────────────────────────────────────
+   MARQUEE · reduced-motion fallback
+   Users who disable animations get a static
+   centred wrapped layout — no duplicates,
+   no separators, no movement.
+   ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding: 0.25rem 1rem;
+    row-gap: 0.5rem;
+  }
+
+  .marquee-dup {
+    display: none !important;
+  }
+
+  .marquee-sep {
+    display: none !important;
+  }
 }
