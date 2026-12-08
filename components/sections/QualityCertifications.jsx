@@ -7,16 +7,7 @@ import Container from '@/components/ui/Container';
 
 function ArrowUpRightIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <line x1="7" y1="17" x2="17" y2="7" />
       <polyline points="7 7 17 7 17 17" />
     </svg>
@@ -25,16 +16,7 @@ function ArrowUpRightIcon({ className = 'w-4 h-4' }) {
 
 function ZoomInIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="11" cy="11" r="8" />
       <line x1="21" y1="21" x2="16.65" y2="16.65" />
       <line x1="11" y1="8" x2="11" y2="14" />
@@ -45,53 +27,16 @@ function ZoomInIcon({ className = 'w-4 h-4' }) {
 
 function CloseIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <line x1="18" y1="6" x2="6" y2="18" />
       <line x1="6" y1="6" x2="18" y2="18" />
     </svg>
   );
 }
 
-function ExternalLinkIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      <polyline points="15 3 21 3 21 9" />
-      <line x1="10" y1="14" x2="21" y2="3" />
-    </svg>
-  );
-}
-
 function ChevronLeftIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="15 18 9 12 15 6" />
     </svg>
   );
@@ -99,16 +44,7 @@ function ChevronLeftIcon({ className = 'w-4 h-4' }) {
 
 function ChevronRightIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <polyline points="9 18 15 12 9 6" />
     </svg>
   );
@@ -197,14 +133,8 @@ const CERTIFICATIONS = [
 function CertificatePreviewCard({ cert }) {
   return (
     <div className="w-full h-full bg-[#F8FAFC] text-navy-900 p-5 flex flex-col justify-between select-none relative overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute inset-2 border border-navy-900/15 pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-3 border border-accent/35 pointer-events-none"
-      />
+      <div aria-hidden="true" className="absolute inset-2 border border-navy-900/15 pointer-events-none" />
+      <div aria-hidden="true" className="absolute inset-3 border border-accent/35 pointer-events-none" />
 
       <div className="relative z-10 text-center pt-1">
         <span className="inline-block px-2.5 py-0.5 rounded bg-navy-900 text-white font-mono text-[8px] uppercase tracking-[0.2em]">
@@ -236,6 +166,16 @@ function CertificatePreviewCard({ cert }) {
       </div>
     </div>
   );
+}
+
+/* ── Build an absolute URL for external PDF services ──────── */
+function getAbsoluteUrl(path) {
+  if (typeof window === 'undefined') return path;
+  try {
+    return new URL(path, window.location.origin).href;
+  } catch {
+    return path;
+  }
 }
 
 export default function QualityCertifications() {
@@ -305,7 +245,7 @@ export default function QualityCertifications() {
 
   const modalContent = activeCert ? (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label={activeCert.name}
@@ -318,13 +258,13 @@ export default function QualityCertifications() {
 
       {/* Centered Dialog Box */}
       <div className="relative z-10 w-full max-w-4xl my-auto">
-        {/* Top Controls Bar */}
-        <div className="flex items-center justify-between mb-3 gap-4 bg-navy-900 border border-white/15 rounded-xl px-4 py-3">
+        {/* Top Controls Bar — NO download / open-new-tab buttons */}
+        <div className="flex items-center justify-between mb-3 gap-3 bg-navy-900 border border-white/15 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3">
           <div className="min-w-0">
-            <div className="font-mono text-[10px] font-bold tracking-[0.22em] uppercase text-accent">
+            <div className="font-mono text-[9px] sm:text-[10px] font-bold tracking-[0.22em] uppercase text-accent truncate">
               {activeCert.code} · {activeCert.number} · PDF DOCUMENT
             </div>
-            <div className="mt-0.5 font-heading font-bold text-sm sm:text-base text-white truncate">
+            <div className="mt-0.5 font-heading font-bold text-xs sm:text-base text-white truncate">
               {activeCert.name}
             </div>
           </div>
@@ -355,16 +295,6 @@ export default function QualityCertifications() {
               <ChevronRightIcon />
             </button>
 
-            <a
-              href={activeCert.file}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-3.5 h-9 rounded-lg bg-accent text-white font-mono text-[10px] font-bold uppercase tracking-wider hover:bg-accent-hover transition-colors"
-            >
-              <span>Open PDF</span>
-              <ExternalLinkIcon className="w-3.5 h-3.5" />
-            </a>
-
             <button
               type="button"
               onClick={() => setLightboxIndex(null)}
@@ -376,22 +306,31 @@ export default function QualityCertifications() {
           </div>
         </div>
 
-        {/* Framed PDF Viewer */}
-        <div className="rounded-2xl p-2.5 bg-gradient-to-br from-navy-900 via-[#15314F] to-navy-900 border border-accent/50 shadow-2xl">
+        {/* Framed PDF Viewer — <object> with Google Docs fallback for mobile */}
+        <div className="rounded-2xl p-2 sm:p-2.5 bg-gradient-to-br from-navy-900 via-[#15314F] to-navy-900 border border-accent/50 shadow-2xl">
           <div className="rounded-xl overflow-hidden bg-white">
-            <iframe
-              key={activeCert.file}
-              src={`${encodeURI(activeCert.file)}#toolbar=1&navpanes=0&view=FitH`}
-              title={`${activeCert.number} — ${activeCert.name}`}
-              className="w-full h-[65vh] sm:h-[70vh] bg-white border-0 block"
-            />
+            <object
+              data={`${encodeURI(activeCert.file)}#toolbar=0&navpanes=0&view=FitH&scrollbar=0`}
+              type="application/pdf"
+              className="w-full h-[68vh] sm:h-[72vh] bg-white block"
+            >
+              {/* Fallback for browsers (esp. mobile) that can't render PDF natively */}
+              <iframe
+                key={activeCert.file}
+                src={`https://docs.google.com/viewer?url=${encodeURIComponent(
+                  getAbsoluteUrl(activeCert.file)
+                )}&embedded=true`}
+                title={`${activeCert.number} — ${activeCert.name}`}
+                className="w-full h-[68vh] sm:h-[72vh] bg-white border-0 block"
+              />
+            </object>
           </div>
         </div>
 
         {/* Bottom Caption */}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-widest text-steel-300/85">
-          <span>{activeCert.scope}</span>
-          <span className="text-accent">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-steel-300/85">
+          <span className="truncate">{activeCert.scope}</span>
+          <span className="text-accent shrink-0">
             0{lightboxIndex + 1} / 0{CERTIFICATIONS.length} · ESC TO CLOSE
           </span>
         </div>
@@ -438,8 +377,7 @@ export default function QualityCertifications() {
 
           <p className="mt-4 max-w-xl text-sm sm:text-base text-steel-500 leading-relaxed">
             Official compliance certificates and quality records for MCS
-            Fasteners India Ltd. Click any card to preview the PDF or open it
-            directly.
+            Fasteners India Ltd. Tap any card to preview the certificate.
           </p>
         </header>
 
@@ -474,58 +412,25 @@ export default function QualityCertifications() {
                     <span className="absolute top-3 right-3 grid place-items-center w-8 h-8 rounded-full bg-navy-900/90 border border-white/20 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
                       <ZoomInIcon className="w-3.5 h-3.5" />
                     </span>
-
-                    {/* <div className="absolute bottom-3 left-3 flex items-center gap-1.5 z-10">
-                      <span className="rounded-full px-2.5 py-1 bg-accent text-white font-mono text-[9.5px] font-bold tracking-[0.16em] uppercase">
-                        {cert.code}
-                      </span>
-                      <span className="rounded-full px-2 py-1 bg-navy-900/90 border border-white/20 text-white font-mono text-[8.5px] font-bold tracking-widest uppercase">
-                        PDF
-                      </span>
-                    </div> */}
                   </div>
                 </div>
               </button>
 
               <div className="mt-4 px-1 text-center">
-                {/* <div className="font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-accent">
-                  {cert.number}
-                </div> */}
-
                 <h3 className="mt-1.5 font-heading font-bold text-base text-navy-900 leading-snug group-hover:text-accent transition-colors duration-200">
                   {cert.name}
                 </h3>
 
+                {/* Footer: year only — no Open PDF / download link */}
                 <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[9.5px] font-semibold tracking-[0.18em] uppercase text-steel-500">
                   <span>{cert.year}</span>
                   <span className="w-3 h-px bg-steel-300" aria-hidden="true" />
-                  <a
-                    href={encodeURI(cert.file)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-navy-900 hover:text-accent underline underline-offset-2"
-                  >
-                    Open PDF
-                  </a>
+                  <span className="text-accent">Preview Only</span>
                 </div>
               </div>
             </article>
           ))}
         </div>
-
-        {/* ================= SLIM FOOTER LINK ================= */}
-        {/* <div className="mt-12 flex flex-wrap items-center justify-center gap-4 pt-6 border-t border-steel-300/70">
-          <span className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-steel-500">
-            All 7 compliance certificates available on request
-          </span>
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 border-b-[1.5px] border-accent pb-0.5 transition-colors duration-200 hover:text-accent"
-          >
-            Request Compliance Pack
-            <ArrowUpRightIcon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
-        </div> */}
       </Container>
 
       {mounted && modalContent ? createPortal(modalContent, document.body) : null}
