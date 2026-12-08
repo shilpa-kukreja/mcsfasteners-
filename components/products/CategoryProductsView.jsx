@@ -466,7 +466,7 @@ export default function CategoryProductsView({ category }) {
               </div>
 
               {/* Finish filter card */}
-              <div className="rounded-card bg-white border border-steel-300/90 p-3">
+              {/* <div className="rounded-card bg-white border border-steel-300/90 p-3">
                 <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-navy-900 mb-2.5">
                   Filter by Finish
                 </span>
@@ -496,7 +496,7 @@ export default function CategoryProductsView({ category }) {
                     );
                   })}
                 </div>
-              </div>
+              </div> */}
 
               {/* Help CTA */}
               <div className="rounded-card bg-navy-900 p-4 text-white relative overflow-hidden">

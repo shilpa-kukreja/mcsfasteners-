@@ -18,16 +18,7 @@ const ALL_CATALOG_PRODUCTS = PRODUCT_CATEGORIES.flatMap((category) =>
 /* ── Inline Icons ───────────────────────────────────────────── */
 function ArrowIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <line x1="5" y1="12" x2="19" y2="12" />
       <polyline points="12 5 19 12 12 19" />
     </svg>
@@ -36,16 +27,7 @@ function ArrowIcon({ className = 'w-4 h-4' }) {
 
 function SendIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <line x1="22" y1="2" x2="11" y2="13" />
       <polygon points="22 2 15 22 11 13 2 9 22 2" />
     </svg>
@@ -54,16 +36,7 @@ function SendIcon({ className = 'w-4 h-4' }) {
 
 function CheckCircleIcon({ className = 'w-7 h-7' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2.2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
       <polyline points="22 4 12 14.01 9 11.01" />
     </svg>
@@ -72,16 +45,7 @@ function CheckCircleIcon({ className = 'w-7 h-7' }) {
 
 function PhoneIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
     </svg>
   );
@@ -89,16 +53,7 @@ function PhoneIcon({ className = 'w-4 h-4' }) {
 
 function MailIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
       <polyline points="22,6 12,13 2,6" />
     </svg>
@@ -107,16 +62,7 @@ function MailIcon({ className = 'w-4 h-4' }) {
 
 function PinIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
       <circle cx="12" cy="10" r="3" />
     </svg>
@@ -125,18 +71,28 @@ function PinIcon({ className = 'w-4 h-4' }) {
 
 function ShieldCheckIcon({ className = 'w-4 h-4' }) {
   return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
       <polyline points="9 12 11 14 15 10" />
+    </svg>
+  );
+}
+
+function UploadIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="17 8 12 3 7 8" />
+      <line x1="12" y1="3" x2="12" y2="15" />
+    </svg>
+  );
+}
+
+function XIcon({ className = 'w-3 h-3' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
     </svg>
   );
 }
@@ -169,6 +125,11 @@ const PLANTS = [
   },
 ];
 
+/* ── Attachment constraints ─────────────────────────────────── */
+const MAX_IMAGES = 5;
+const MAX_IMAGE_MB = 5;
+const ACCEPTED_TYPES = 'image/jpeg,image/png,image/webp,image/jpg,application/pdf';
+
 export default function ContactPageView() {
   const [enquiryType, setEnquiryType] = useState('OEM Volume RFQ');
   const [selectedProducts, setSelectedProducts] = useState([]);
@@ -190,6 +151,10 @@ export default function ContactPageView() {
   const [submittedRef, setSubmittedRef] = useState(null);
   const [confirmedEmail, setConfirmedEmail] = useState('');
 
+  /* NEW: image / drawing attachments */
+  const [images, setImages] = useState([]); // { id, file, preview }
+  const [imageError, setImageError] = useState('');
+
   const availableDropdownProducts = useMemo(
     () => ALL_CATALOG_PRODUCTS.filter((p) => !selectedProducts.includes(p.name)),
     [selectedProducts]
@@ -198,7 +163,6 @@ export default function ContactPageView() {
   const activePlant =
     PLANTS.find((p) => p.id === activePlantId) || PLANTS[0];
 
-  /* Read optional ?product= or ?items= from URL */
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
@@ -251,6 +215,67 @@ export default function ContactPageView() {
     setSelectedProducts((prev) => prev.filter((item) => item !== name));
   };
 
+  /* ── NEW: image picker ─────────────────────────────────── */
+  const handleImageChange = (e) => {
+    const files = Array.from(e.target.files || []);
+    setImageError('');
+    if (!files.length) return;
+
+    const remaining = MAX_IMAGES - images.length;
+    if (remaining <= 0) {
+      setImageError(`You can attach up to ${MAX_IMAGES} files.`);
+      e.target.value = '';
+      return;
+    }
+
+    const accepted = [];
+    let localError = '';
+
+    files.slice(0, remaining).forEach((file) => {
+      const isImage = file.type.startsWith('image/');
+      const isPdf = file.type === 'application/pdf';
+      if (!isImage && !isPdf) {
+        localError = `"${file.name}" is not a supported file type.`;
+        return;
+      }
+      if (file.size > MAX_IMAGE_MB * 1024 * 1024) {
+        localError = `"${file.name}" exceeds ${MAX_IMAGE_MB} MB.`;
+        return;
+      }
+      accepted.push({
+        id: `${file.name}-${Date.now()}-${Math.random().toString(36).slice(2)}`,
+        file,
+        preview: isImage ? URL.createObjectURL(file) : null,
+      });
+    });
+
+    if (files.length > remaining) {
+      localError = `Only ${MAX_IMAGES} files allowed — extra files skipped.`;
+    }
+
+    if (localError) setImageError(localError);
+    if (accepted.length) setImages((prev) => [...prev, ...accepted]);
+    e.target.value = '';
+  };
+
+  const removeImage = (id) => {
+    setImages((prev) => {
+      const target = prev.find((i) => i.id === id);
+      if (target?.preview) URL.revokeObjectURL(target.preview);
+      return prev.filter((i) => i.id !== id);
+    });
+    setImageError('');
+  };
+
+  const cleanupImages = () => {
+    images.forEach((img) => {
+      if (img.preview) URL.revokeObjectURL(img.preview);
+    });
+    setImages([]);
+    setImageError('');
+  };
+
+  /* ── Submit via FormData ───────────────────────────────── */
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMsg('');
@@ -270,18 +295,21 @@ export default function ContactPageView() {
 
     setSubmitting(true);
     try {
+      const fd = new FormData();
+      fd.append('name', formData.name);
+      fd.append('company', formData.company);
+      fd.append('email', formData.email);
+      fd.append('phone', formData.phone);
+      fd.append('quantity', formData.quantity);
+      fd.append('notes', composedNotes);
+      fd.append('enquiryType', enquiryType);
+      fd.append('gradeFinish', formData.gradeFinish);
+      fd.append('items', JSON.stringify(selectedProducts));
+      images.forEach((img) => fd.append('images', img.file));
+
       const res = await fetch('/api/rfq', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formData.name,
-          company: formData.company,
-          email: formData.email,
-          phone: formData.phone,
-          quantity: formData.quantity,
-          notes: composedNotes,
-          items: selectedProducts,
-        }),
+        body: fd,
       });
 
       const data = await res.json();
@@ -290,10 +318,15 @@ export default function ContactPageView() {
       }
 
       setConfirmedEmail(formData.email);
-      setSubmittedRef(data.referenceId || `MCS-RFQ-${Date.now().toString().slice(-6)}`);
+      setSubmittedRef(
+        data.referenceId || `MCS-RFQ-${Date.now().toString().slice(-6)}`
+      );
       setSelectedProducts([]);
+      // keep images for the success-screen summary
     } catch (err) {
-      setErrorMsg(err.message || 'Something went wrong while sending your enquiry.');
+      setErrorMsg(
+        err.message || 'Something went wrong while sending your enquiry.'
+      );
     } finally {
       setSubmitting(false);
     }
@@ -312,6 +345,7 @@ export default function ContactPageView() {
       quantity: '25,000 – 50,000 pcs',
       notes: '',
     });
+    cleanupImages();
   };
 
   const whatsappMessage = encodeURIComponent(
@@ -358,11 +392,6 @@ export default function ContactPageView() {
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-7">
             <div className="max-w-2xl">
-              {/* <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-white/[0.06] border border-white/15 font-mono text-[10px] uppercase tracking-[0.2em] text-accent mb-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                <span>OEM Sales &amp; Cold-Forging Engineering Desk</span>
-              </div> */}
-
               <h1 className="font-heading font-bold text-3xl sm:text-4xl lg:text-[3rem] text-white tracking-tight leading-[1.05]">
                 Connect With Our Engineering &amp; RFQ Team
               </h1>
@@ -410,17 +439,10 @@ export default function ContactPageView() {
             <div className="lg:col-span-7 rounded-[20px] bg-white border border-steel-300/90 shadow-sm overflow-hidden">
               <div className="bg-navy-900 text-white px-6 py-5 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  {/* <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.22em] text-accent">
-                    Dual-Copy Email Dispatch · Admin &amp; You
-                  </span> */}
                   <h2 className="font-heading font-bold text-xl sm:text-2xl text-white mt-0.5">
                     Submit Quotation or Technical Enquiry
                   </h2>
                 </div>
-                {/* <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/[0.07] border border-white/15 font-mono text-[9.5px] uppercase tracking-wider text-emerald-300">
-                  <ShieldCheckIcon className="w-3.5 h-3.5" />
-                  <span>Direct Plant Desk</span>
-                </span> */}
               </div>
 
               <div className="p-6 sm:p-8">
@@ -442,8 +464,33 @@ export default function ContactPageView() {
                         <strong className="text-navy-900">info@mcsfasteners.com</strong>{' '}
                         and sent a confirmation copy to{' '}
                         <strong className="text-navy-900">{confirmedEmail}</strong>.
+                        {images.length > 0 && (
+                          <>
+                            {' '}
+                            <strong className="text-navy-900">
+                              {images.length} attachment{images.length > 1 ? 's' : ''}
+                            </strong>{' '}
+                            were included.
+                          </>
+                        )}
                       </p>
                     </div>
+
+                    {images.length > 0 && (
+                      <div className="flex flex-wrap justify-center gap-1.5 pt-1">
+                        {images.map((img) => (
+                          <span
+                            key={img.id}
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-accent/10 border border-accent/40 font-mono text-[9.5px] font-semibold text-navy-900"
+                          >
+                            <UploadIcon className="w-2.5 h-2.5 text-accent" />
+                            {img.file.name.length > 22
+                              ? `${img.file.name.slice(0, 20)}…`
+                              : img.file.name}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
                     <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
                       <button
@@ -488,7 +535,7 @@ export default function ContactPageView() {
                       </div>
                     </div>
 
-                    {/* Fasteners / Products in Enquiry with Product-Name Select Dropdown */}
+                    {/* Fasteners / Products */}
                     <div className="rounded-xl bg-steel-50 border border-steel-300/80 p-4 space-y-3">
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.2em] text-steel-500">
@@ -526,7 +573,6 @@ export default function ContactPageView() {
                         </div>
                       )}
 
-                      {/* Select Product by Name Dropdown */}
                       <div>
                         <label
                           htmlFor="rfq-product-select"
@@ -549,7 +595,6 @@ export default function ContactPageView() {
                         </select>
                       </div>
 
-                      {/* Optional Custom Name Input */}
                       <div className="flex items-center gap-2 pt-0.5">
                         <input
                           type="text"
@@ -671,6 +716,80 @@ export default function ContactPageView() {
                       />
                     </div>
 
+                    {/* ── NEW: DRAWING / PHOTO UPLOAD ───────────────── */}
+                    <div className="rounded-xl bg-steel-50 border border-steel-300/80 p-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="font-mono text-[9.5px] font-bold uppercase tracking-[0.2em] text-steel-500">
+                          Reference Drawings / Photos ({images.length}/{MAX_IMAGES})
+                        </span>
+                        <span className="font-mono text-[9px] text-steel-500">
+                          JPG · PNG · PDF · ≤ {MAX_IMAGE_MB} MB
+                        </span>
+                      </div>
+
+                      <label
+                        className={`flex items-center justify-center gap-2 px-3 py-3 rounded-lg border-2 border-dashed transition-colors ${
+                          images.length >= MAX_IMAGES
+                            ? 'border-steel-300 bg-steel-100 cursor-not-allowed opacity-60'
+                            : 'border-steel-300 hover:border-accent bg-white cursor-pointer'
+                        }`}
+                      >
+                        <input
+                          type="file"
+                          accept={ACCEPTED_TYPES}
+                          multiple
+                          onChange={handleImageChange}
+                          disabled={images.length >= MAX_IMAGES}
+                          className="hidden"
+                        />
+                        <UploadIcon className="w-4 h-4 text-accent" />
+                        <span className="text-xs text-navy-900 font-medium">
+                          {images.length >= MAX_IMAGES
+                            ? `Max ${MAX_IMAGES} files reached`
+                            : 'Attach drawing, photo or PDF'}
+                        </span>
+                      </label>
+
+                      {images.length > 0 && (
+                        <div className="mt-2.5 grid grid-cols-4 sm:grid-cols-5 gap-2">
+                          {images.map((img) => (
+                            <div
+                              key={img.id}
+                              className="relative aspect-square rounded-lg overflow-hidden border border-steel-300 group bg-white"
+                            >
+                              {img.preview ? (
+                                <img
+                                  src={img.preview}
+                                  alt={img.file.name}
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <div className="w-full h-full flex flex-col items-center justify-center bg-steel-100">
+                                  <span className="font-mono text-[8px] font-bold text-navy-900">
+                                    PDF
+                                  </span>
+                                </div>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => removeImage(img.id)}
+                                aria-label={`Remove ${img.file.name}`}
+                                className="absolute top-1 right-1 w-5 h-5 rounded-full bg-navy-900/85 hover:bg-accent text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                              >
+                                <XIcon className="w-2.5 h-2.5" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      {imageError && (
+                        <p className="mt-2 text-[11px] font-semibold text-red-600">
+                          {imageError}
+                        </p>
+                      )}
+                    </div>
+
                     {errorMsg && (
                       <p className="rounded-lg bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-red-700">
                         {errorMsg}
@@ -763,7 +882,6 @@ export default function ContactPageView() {
                 </div>
               </div>
 
-              {/* Verified Dual-Plant Addresses */}
               <div className="rounded-[20px] bg-white border border-steel-300/90 p-6 space-y-4">
                 <div>
                   <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-accent">
@@ -794,15 +912,6 @@ export default function ContactPageView() {
                           >
                             {plant.badge}
                           </span>
-                          {/* <button
-                            type="button"
-                            onClick={() => handleCopyAddress(plant)}
-                            className={`font-mono text-[9px] uppercase tracking-wider underline cursor-pointer ${
-                              isSelected ? 'text-steel-300 hover:text-white' : 'text-accent'
-                            }`}
-                          >
-                            {copiedPlantId === plant.id ? 'Copied!' : 'Copy Address'}
-                          </button> */}
                         </div>
 
                         <div className="mt-1 flex items-start gap-2">
@@ -847,7 +956,7 @@ export default function ContactPageView() {
             </div>
           </div>
 
-          {/* ── 3. INTERACTIVE GOOGLE MAPS EMBED FOR BOTH PLANTS ────── */}
+          {/* ── 3. INTERACTIVE GOOGLE MAPS EMBED ────────────── */}
           <div className="mt-10 rounded-[20px] bg-white border border-steel-300/90 overflow-hidden shadow-sm">
             <div className="px-6 py-4 bg-navy-900 text-white border-b border-white/10 flex flex-wrap items-center justify-between gap-4">
               <div>
