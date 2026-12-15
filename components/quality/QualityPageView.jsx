@@ -156,8 +156,20 @@ function XIcon({ className = 'w-4 h-4' }) {
 /* ── Quality-Related PDF Certificates (Preview Only) ────────── */
 const QUALITY_CERTIFICATES = [
   {
+    id: 'udyam-2026-27',
+    code: 'UDYAM',
+    tag: 'MSME REGISTRATION',
+    format: 'pdf',
+    number: 'UDYAM-HR-05-0018573',
+    name: 'Udyam Registration Certificate',
+    issuer: 'MSME · Govt. of India',
+    year: '2026–2027',
+    file: '/certificates/Udyamcertificate2026-2027.pdf',
+    scope: 'Registered enterprise manufacturing precision industrial & automotive fasteners',
+  },
+  {
     id: 'iatf-16949',
-    code: 'IATF 16949',
+    code: 'IATF',
     tag: 'QMS & PPAP',
     format: 'pdf',
     number: 'IATF 16949:2016',
@@ -169,7 +181,7 @@ const QUALITY_CERTIFICATES = [
   },
   {
     id: 'bis-hex-bolt',
-    code: 'BIS · IS 1367',
+    code: 'BIS',
     tag: 'FASTENER SPEC',
     format: 'pdf',
     number: 'IS 1367 · HEX BOLTS',
@@ -180,24 +192,51 @@ const QUALITY_CERTIFICATES = [
     scope: 'Verified mechanical & dimensional compliance for hexagon head fasteners',
   },
   {
-    id: 'is-7887',
-    code: 'BIS · IS 7887',
-    tag: 'COATING SPEC',
+    id: 'green-report',
+    code: 'GREEN',
+    tag: 'SUSTAINABILITY',
     format: 'pdf',
-    number: 'IS 7887 LICENCE',
-    name: 'Electroplated Coating Standard',
-    issuer: 'BIS Standard Compliance',
-    year: 'Valid 17.03.2027',
-    file: '/certificates/IS7887LicenceValidityupto17.03.2027.pdf',
-    scope: 'Verified electroplated zinc & protective surface finish specifications',
+    number: 'MACE GREEN AUDIT',
+    name: 'Green & Sustainability Report',
+    issuer: 'Environmental Compliance Audit',
+    year: 'Latest Report',
+    file: '/certificates/LatestMACEGREENReport.pdf',
+    scope: 'Resource efficiency, emissions & eco-conscious plant operations',
+  },
+  {
+    id: 'iso-14001',
+    code: 'ISO 14001',
+    tag: 'ENVIRONMENT',
+    format: 'pdf',
+    number: 'ISO 14001:2015',
+    name: 'Environmental Management System',
+    issuer: 'MCS Fasteners India Ltd',
+    year: 'Certified',
+    file: '/certificates/MCSFASTENERS(INDIA)LIMITEDISO14001.pdf',
+    scope: 'Structured environmental management across Haryana manufacturing units',
+  },
+  {
+    id: 'iso-45001',
+    code: 'ISO 45001',
+    tag: 'SAFETY',
+    format: 'pdf',
+    number: 'ISO 45001:2018',
+    name: 'Occupational Health & Safety',
+    issuer: 'MCS Fasteners India Ltd',
+    year: 'Certified',
+    file: '/certificates/MCSFASTENERS(INDIA)LIMITEDISO45001.pdf',
+    scope: 'Workplace safety, hazard control & employee protection standards',
   },
 ];
 
 const CERT_FILTERS = [
-  { id: 'all', label: 'All Quality PDFs (3)' },
-  { id: 'IATF 16949', label: 'IATF 16949' },
-  { id: 'BIS · IS 1367', label: 'BIS IS 1367' },
-  { id: 'BIS · IS 7887', label: 'IS 7887 Coating' },
+  { id: 'all', label: 'All Certificates (6)' },
+  { id: 'UDYAM', label: 'Udyam' },
+  { id: 'IATF', label: 'IATF 16949' },
+  { id: 'BIS', label: 'BIS IS 1367' },
+  { id: 'GREEN', label: 'Green Audit' },
+  { id: 'ISO 14001', label: 'ISO 14001' },
+  { id: 'ISO 45001', label: 'ISO 45001' },
 ];
 
 const QUALITY_GATES = [
@@ -294,7 +333,9 @@ const QUALITY_STANDARDS = [
 
 const OEM_ASSURANCE_POINTS = [
   'IATF 16949:2016 automotive quality & PPAP discipline',
-  'BIS IS 1367 hexagon bolt & IS 7887 electroplated coating compliance',
+  'BIS IS 1367 hexagon bolt compliance',
+  'ISO 14001 & ISO 45001 certified environment & safety systems',
+  'Udyam-registered MSME enterprise (Govt. of India)',
   'In-house quality control lab with full batch & lot traceability',
   'Dual-plant manufacturing across IMT Manesar & MET Badli',
 ];
@@ -356,11 +397,6 @@ export default function QualityPageView() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8">
-              {/* <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 font-mono text-[10px] uppercase tracking-[0.2em] text-accent mb-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
-                <span>IATF 16949:2016 · BIS IS 1367 · IS 7887</span>
-              </div> */}
-
               <h1 className="font-heading font-bold text-3xl sm:text-5xl lg:text-[3.35rem] text-white tracking-tight leading-[1.04]">
                 Engineered for Zero-Defect OEM Reliability
               </h1>
@@ -414,13 +450,13 @@ export default function QualityPageView() {
 
               <div className="rounded-xl bg-white/[0.04] border border-white/10 p-4">
                 <span className="block text-[9px] uppercase tracking-widest text-steel-300/65">
-                  COATING BIS
+                  ENVIRONMENT
                 </span>
                 <span className="mt-1 block text-lg sm:text-xl font-bold text-white">
-                  IS 7887
+                  ISO 14001
                 </span>
-                <span className="block text-[10px] text-steel-300/70 mt-0.5">
-                  Valid 17.03.2027
+                <span className="block text-[10px] text-emerald-300 mt-0.5">
+                  Certified
                 </span>
               </div>
 
@@ -446,9 +482,6 @@ export default function QualityPageView() {
           <div className="rounded-[24px] bg-white border border-steel-300/90 p-6 sm:p-10 shadow-sm">
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-steel-300/70">
               <div>
-                {/* <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-accent">
-                  Verified Quality &amp; BIS Certificates · View Only
-                </span> */}
                 <h2 className="mt-1 font-heading font-bold text-2xl sm:text-3xl text-navy-900 tracking-tight">
                   Quality Certifications &amp; Standards
                 </h2>
@@ -487,9 +520,6 @@ export default function QualityPageView() {
                         <AwardIcon className="w-3.5 h-3.5" />
                         <span>{cert.code}</span>
                       </span>
-                      {/* <span className="font-mono text-[9.5px] font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                        {cert.year}
-                      </span> */}
                     </div>
 
                     <div className="inline-block font-mono text-[9.5px] font-bold uppercase tracking-widest text-steel-500 bg-white border border-steel-200 px-2.5 py-1 rounded mb-2">
@@ -508,10 +538,6 @@ export default function QualityPageView() {
                   </div>
 
                   <div className="mt-5 pt-4 border-t border-steel-200 flex items-center justify-between gap-3">
-                    {/* <span className="font-mono text-[9.5px] uppercase tracking-wider text-steel-400">
-                      Preview Only
-                    </span> */}
-
                     <button
                       type="button"
                       onClick={() => setPreviewCert(cert)}
@@ -568,9 +594,6 @@ export default function QualityPageView() {
                   Four-Gate Inspection &amp; Control Sequence
                 </h2>
               </div>
-              {/* <p className="text-xs sm:text-sm text-steel-600 max-w-md">
-                Click any gate below to inspect how quality verification runs across raw material intake, forging, heat treatment, and final release.
-              </p> */}
             </div>
 
             <div className="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
