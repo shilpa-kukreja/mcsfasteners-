@@ -24,15 +24,6 @@ function ArrowIcon({ className = 'w-4 h-4' }) {
 const STAGES = [
   {
     num: '01',
-    code: 'RAW WIRE',
-    title: 'Wire Drawing & Annealing',
-    metric: 'Ø ±0.015 mm',
-    grade: 'EN8D · SAE 10B21',
-    summary:
-      'Certified alloy steel coils undergo spheroidized annealing, descaling, and precision wire drawing to exact blank diameters.',
-  },
-  {
-    num: '02',
     code: 'COLD FORGE',
     title: 'Multi-Station Cold Heading',
     metric: 'AF ±0.05 mm',
@@ -41,13 +32,22 @@ const STAGES = [
       'High-speed progressive dies upset heads, flanges, and collars while preserving continuous, unbroken grain flow.',
   },
   {
-    num: '03',
+    num: '02',
     code: 'THREADING',
     title: 'CNC Thread Rolling',
     metric: 'ISO 6g / 6H',
     grade: 'IS 1367 · ISO 898-1',
     summary:
       'Flat-die rolling cold-compresses thread roots for superior fatigue life and smooth metric pitch accuracy.',
+  },
+  {
+    num: '03',
+    code: 'PRESS & MACHINING',
+    title: 'Press & Machining',
+    metric: '±0.02 mm',
+    grade: 'CNC Turning · VMC',
+    summary:
+      'Secondary press forming, trimming, flats, slots, and precision CNC machining bring each part to final drawing geometry.',
   },
   {
     num: '04',
@@ -74,7 +74,7 @@ const STAGES = [
     metric: 'MTC / PPAP',
     grade: 'Jhajjar · Manesar',
     summary:
-      'Proof-load testing, profile projection, and barcode-tagged lot dispatch across our Haryana plants.',
+      'In-house proof-load testing, profile projection, and barcode-tagged lot dispatch across our Haryana plants.',
   },
 ];
 
@@ -92,14 +92,6 @@ function StageGraphic({ index }) {
       />
       {index === 0 && (
         <g>
-          <circle cx="48" cy="45" r="24" stroke="#F26B21" strokeWidth="2" />
-          <circle cx="48" cy="45" r="14" stroke="#FFFFFF" strokeOpacity="0.45" strokeWidth="1.2" />
-          <line x1="78" y1="45" x2="152" y2="45" stroke="#F26B21" strokeWidth="2" strokeDasharray="4 3" />
-          <polygon points="152,41 160,45 152,49" fill="#F26B21" />
-        </g>
-      )}
-      {index === 1 && (
-        <g>
           <polygon
             points="42,23 70,23 78,45 70,67 42,67 34,45"
             fill="rgba(242,107,33,0.18)"
@@ -109,12 +101,22 @@ function StageGraphic({ index }) {
           <rect x="78" y="36" width="68" height="18" rx="2" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="1.5" />
         </g>
       )}
-      {index === 2 && (
+      {index === 1 && (
         <g>
           <rect x="26" y="34" width="128" height="22" rx="3" stroke="#F26B21" strokeWidth="1.8" />
           {[42, 56, 70, 84, 98, 112, 126, 140].map((x) => (
             <line key={x} x1={x} y1="30" x2={x - 5} y2="60" stroke="#F26B21" strokeWidth="1.6" />
           ))}
+        </g>
+      )}
+      {index === 2 && (
+        <g>
+          <rect x="68" y="10" width="44" height="14" rx="2" fill="rgba(242,107,33,0.2)" stroke="#F26B21" strokeWidth="1.8" />
+          <rect x="80" y="24" width="20" height="12" rx="1.5" stroke="#F26B21" strokeWidth="1.8" />
+          <line x1="90" y1="38" x2="90" y2="48" stroke="#F26B21" strokeWidth="1.8" strokeDasharray="3 2.5" />
+          <polygon points="86.5,48 90,55 93.5,48" fill="#F26B21" />
+          <rect x="44" y="57" width="92" height="10" rx="2" fill="rgba(255,255,255,0.12)" stroke="#FFFFFF" strokeOpacity="0.5" strokeWidth="1.4" />
+          <rect x="30" y="69" width="120" height="11" rx="2.5" stroke="#FFFFFF" strokeOpacity="0.3" strokeWidth="1.2" />
         </g>
       )}
       {index === 3 && (
@@ -152,7 +154,7 @@ function StageGraphic({ index }) {
 }
 
 export default function ManufacturingProcess() {
-  const [activeIndex, setActiveIndex] = useState(1);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   return (
     <section
@@ -174,10 +176,14 @@ export default function ManufacturingProcess() {
         {/* Compact Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="flex items-center gap-2.5 mb-2">
+            <div className="flex flex-wrap items-center gap-2.5 mb-2">
               <span className="w-5 h-px bg-accent" />
               <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
                 Shop-Floor Workflow · 06 Stages
+              </span>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-navy-900 text-white font-mono text-[9px] font-bold uppercase tracking-widest">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent" />
+                In-House Manufacturing
               </span>
             </div>
             <h2

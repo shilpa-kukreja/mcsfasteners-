@@ -177,9 +177,19 @@ const ENGINEERING_MATRIX = [
     verification: 'Go / No-Go thread gauges & profile verification',
   },
   {
+    stage: 'Press & Machining',
+    objective: 'Secondary press forming, trimming & precision CNC machining',
+    verification: 'Dimensional inspection, CMM & drawing conformance',
+  },
+  {
     stage: 'Heat Treatment',
     objective: 'Controlled core hardness & mechanical strength',
     verification: 'Hardness testing & metallurgical lot validation',
+  },
+  {
+    stage: 'Plating',
+    objective: 'Corrosion-resistant zinc / HDG surface finish',
+    verification: 'Coating thickness, salt-spray & adhesion tests',
   },
   {
     stage: 'Lab & Dispatch',
@@ -501,7 +511,7 @@ export default function AboutPageView() {
                   Process Flow &amp; In-House Verification
                 </h2>
                 <p className="mt-1.5 text-xs sm:text-sm text-steel-600">
-                  Every stage combines cold-forging, thread-rolling, and heat-treatment control with in-house quality labs and metallurgical traceability.
+                  Every stage combines cold-forging, thread-rolling, press &amp; machining, heat-treatment, and plating control with in-house quality labs and metallurgical traceability.
                 </p>
 
                 <div className="mt-5 overflow-x-auto">

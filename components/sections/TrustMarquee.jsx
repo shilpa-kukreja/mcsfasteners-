@@ -13,6 +13,14 @@ const capabilities = [
 ];
 
 const technicals = [
+    {
+    code: 'IATF 16949:2016',
+    detail: 'Certified Automotive Quality Management System',
+  },
+  {
+    code: 'MACE',
+    detail: 'MACE Certified',
+  },
   {
     code: 'IS 1367',
     detail: 'Indian Standard Technical Supply Conditions for Threaded Steel Fasteners',

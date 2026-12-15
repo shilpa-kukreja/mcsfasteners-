@@ -857,7 +857,7 @@ export default function ContactPageView() {
                           Phone &amp; WhatsApp
                         </span>
                         <span className="font-semibold text-white">
-                          +91 00000 00000
+                          +91 92663 44717
                         </span>
                       </div>
                     </a>

@@ -60,8 +60,8 @@ const PILLARS = [
         description:
             'Two synchronized facilities in Haryana eliminate single-site bottlenecks, scale high-volume OEM schedules, and enable rapid JIT dispatch.',
         metrics: [
-            { label: 'Unit 01', value: 'MET Badli, Jhajjar' },
-            { label: 'Unit 02', value: 'Sec 2A, IMT Manesar' },
+            { label: 'Unit 01', value: 'Sec 2A, IMT Manesar' },
+            { label: 'Unit 02', value: 'MET Badli, Jhajjar' },
             { label: 'Supply Model', value: 'JIT & Scheduled' },
         ],
     },
@@ -199,14 +199,14 @@ function CompactSchematic({ id }) {
                     UNIT 01
                 </text>
                 <text x="102" y="81" textAnchor="middle" className="font-mono fill-white text-[10px] font-semibold">
-                    JHAJJAR
+                MANESAR
                 </text>
                 <circle cx="258" cy="72" r="34" fill="#0B1F33" stroke="#F26B21" strokeWidth="2" />
                 <text x="258" y="68" textAnchor="middle" className="font-mono fill-accent text-[8px] font-bold tracking-widest">
                     UNIT 02
                 </text>
                 <text x="258" y="81" textAnchor="middle" className="font-mono fill-white text-[10px] font-semibold">
-                    MANESAR
+                JHAJJAR
                 </text>
                 <text
                     x="180"

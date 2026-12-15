@@ -85,17 +85,6 @@ const CERTIFICATIONS = [
     scope: 'Verified mechanical & dimensional compliance for hexagon head fasteners',
   },
   {
-    id: 'is-7887',
-    code: 'IS 7887',
-    format: 'pdf',
-    number: 'IS 7887 LICENCE',
-    name: 'Electroplated Coating Standard',
-    issuer: 'BIS Standard Compliance',
-    year: 'Valid 17.03.2027',
-    file: '/certificates/IS7887LicenceValidityupto17.03.2027.pdf',
-    scope: 'Verified electroplated zinc & protective surface finish specifications',
-  },
-  {
     id: 'green-report',
     code: 'GREEN',
     format: 'pdf',
@@ -386,50 +375,80 @@ export default function QualityCertifications() {
           ref={gridRef}
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6"
         >
-          {CERTIFICATIONS.map((cert, idx) => (
-            <article
-              key={cert.id}
-              style={{
-                transitionDelay: revealed ? `${Math.min(idx * 55, 350)}ms` : '0ms',
-              }}
-              className={`group flex flex-col transition-opacity duration-500 ${
-                revealed ? 'opacity-100' : 'opacity-0'
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => setLightboxIndex(idx)}
-                aria-label={`Preview ${cert.number} — ${cert.name}`}
-                className="relative block w-full rounded-[16px] p-2.5 bg-gradient-to-br from-navy-900 via-[#15314F] to-navy-900 border border-navy-900/90 group-hover:border-accent transition-transform duration-300 ease-out group-hover:-translate-y-1 will-change-transform cursor-pointer text-left"
-              >
-                <span className="absolute top-1.5 left-1.5 w-2 h-2 border-l border-t border-accent/70 pointer-events-none z-20" />
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 border-r border-t border-accent/70 pointer-events-none z-20" />
+         
+{CERTIFICATIONS.map((cert, idx) => {
+  const isFeatured =
+    cert.id === 'iatf-16949' || cert.id === 'green-report';
 
-                <div className="relative rounded-[10px] overflow-hidden bg-white ring-1 ring-white/15">
-                  <div className="relative aspect-[4/5] overflow-hidden bg-[#F1F5F9]">
-                    <CertificatePreviewCard cert={cert} />
+  return (
+    <article
+      key={cert.id}
+      style={{
+        transitionDelay: revealed
+          ? `${Math.min(idx * 55, 350)}ms`
+          : '0ms',
+      }}
+      className={`group relative flex flex-col transition-all duration-500 ${
+        revealed
+          ? 'opacity-100 translate-y-0'
+          : 'opacity-0 translate-y-3'
+      }`}
+    >
+      {/* Featured Certification Badge */}
+      {/* {isFeatured && (
+        <div className="mb-3 flex justify-center">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#F5E8C9] border border-[#D4AF63] px-4 py-1.5 text-[9px] font-bold tracking-[0.18em] uppercase text-[#76551D] shadow-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#B78B36]" />
+            Featured Certification
+          </span>
+        </div>
+      )} */}
 
-                    <span className="absolute top-3 right-3 grid place-items-center w-8 h-8 rounded-full bg-navy-900/90 border border-white/20 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
-                      <ZoomInIcon className="w-3.5 h-3.5" />
-                    </span>
-                  </div>
-                </div>
-              </button>
+      <button
+        type="button"
+        onClick={() => setLightboxIndex(idx)}
+        aria-label={`Preview ${cert.number} — ${cert.name}`}
+        className={`relative block w-full rounded-[16px] p-2.5 border transition-all duration-300 ease-out cursor-pointer text-left ${
+          isFeatured
+            ? 'bg-gradient-to-br from-[#B78B36] via-[#E0C27A] to-[#9C722D] border-[#C49A45] shadow-xl shadow-[#B78B36]/20 group-hover:-translate-y-1.5 group-hover:shadow-2xl group-hover:shadow-[#B78B36]/30'
+            : 'bg-gradient-to-br from-navy-900 via-[#15314F] to-navy-900 border-navy-900/90 group-hover:border-accent group-hover:-translate-y-1'
+        }`}
+      >
+        <span className="absolute top-1.5 left-1.5 w-2 h-2 border-l border-t border-white/70 pointer-events-none z-20" />
+        <span className="absolute top-1.5 right-1.5 w-2 h-2 border-r border-t border-white/70 pointer-events-none z-20" />
 
-              <div className="mt-4 px-1 text-center">
-                <h3 className="mt-1.5 font-heading font-bold text-base text-navy-900 leading-snug group-hover:text-accent transition-colors duration-200">
-                  {cert.name}
-                </h3>
+        <div className="relative rounded-[10px] overflow-hidden bg-white ring-1 ring-white/30">
+          <div className="relative aspect-[4/5] overflow-hidden bg-[#F1F5F9]">
+            <CertificatePreviewCard cert={cert} />
 
-                {/* Footer: year only — no Open PDF / download link */}
-                <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[9.5px] font-semibold tracking-[0.18em] uppercase text-steel-500">
-                  <span>{cert.year}</span>
-                  <span className="w-3 h-px bg-steel-300" aria-hidden="true" />
-                  <span className="text-accent">Preview Only</span>
-                </div>
-              </div>
-            </article>
-          ))}
+            <span className="absolute top-3 right-3 grid place-items-center w-8 h-8 rounded-full bg-navy-900/90 border border-white/20 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
+              <ZoomInIcon className="w-3.5 h-3.5" />
+            </span>
+          </div>
+        </div>
+      </button>
+
+      <div className="mt-4 px-1 text-center">
+        <h3 className={`mt-1.5 font-heading font-bold text-base leading-snug transition-colors duration-200 ${
+          isFeatured
+            ? 'text-[#9C722D] group-hover:text-accent'
+            : 'text-navy-900 group-hover:text-accent'
+        }`}>
+          {cert.name}
+        </h3>
+
+        <div className="mt-2 flex items-center justify-center gap-2 font-mono text-[9.5px] font-semibold tracking-[0.18em] uppercase text-steel-500">
+          <span>{cert.year}</span>
+          <span className="w-3 h-px bg-steel-300" aria-hidden="true" />
+          <span className={isFeatured ? 'text-[#A47A30]' : 'text-accent'}>
+            Preview Only
+          </span>
+        </div>
+      </div>
+    </article>
+  );
+})}
+
         </div>
       </Container>
 
